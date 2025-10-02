@@ -20,18 +20,22 @@ function App() {
         theme={theme}
       >
         <CssBaseline />
+
         <Header1 />
         <Header2 />
         <Header3 />
 
-      <Box bgcolor={theme.
-// @ts-ignore
-      palette.bg.main}>
+        <Box
+          bgcolor={
+            // @ts-ignore
+            theme.palette.bg.main
+          }
+        >
           <Hero />
-          <Main/>
-      </Box>
-      <Footer/>
-      <ScrollToTop/>
+          <Main />
+        </Box>
+        <Footer />
+        <ScrollToTop />
       </ThemeProvider>
     </ColorModeContext.Provider>
   );

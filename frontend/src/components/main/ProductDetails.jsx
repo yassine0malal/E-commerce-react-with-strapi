@@ -1,14 +1,19 @@
+/* eslint-disable react/prop-types */
 import { AddShoppingCartOutlined } from "@mui/icons-material";
-import { Box, Button, Stack, Typography } from "@mui/material";
+import { Box, Button, Stack, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material";
+import { useState } from "react";
 
-export default function ProductDetails() {
+export default function ProductDetails({clickProduct}) {
+  console.log(clickProduct)
+  const [selectedImg,setSelectedImg] =useState(0);
+
   return (
-    <Box sx={{ display: "flex", alignItems: "center", gap: 2.5, flexDirection:{xs:"column",sm:"row"}}}>
+    <Box sx={{ display: "flex", alignItems: "center", gap: 2.5, flexDirection:{xs:"column", sm:"row"}}}>
       <Box sx={{display:"flex"}}>
-        <img width={300} src="src/images/1.jpg" alt="" />
+        <img width={360} src={clickProduct.productImg[selectedImg].url} alt="" />
       </Box>
-      <Box sx={{textAlign:{xs:"center",sm:"left"}}}>
-        <Typography variant="h5">WOMEN&apos;S FASHION</Typography>
+      <Box sx={{ py:2,textAlign:{xs:"center",sm:"left"}}}>
+        <Typography variant="h5">{clickProduct.productTitle}</Typography>
 
         <Typography
           my={0.4}
@@ -16,25 +21,57 @@ export default function ProductDetails() {
           color="crimson"
           variant="subtitle1"
         >
-          $12.99
+          ${clickProduct.productPrice}
         </Typography>
         <Typography variant="body1">
-          Lizards are a widespread group of squamate reptiles, with over 6,000
-          species, ranging across all contin except Antarctica
+          {clickProduct.productDescription}
         </Typography>
         <Stack sx={{justifyContent:{xs:"center",sm:"left"}}} direction={"row"} gap={1} my={2}>
-          {["src/images/1.jpg", "src/images/2.jpg"].map((item) => {
-            return (
-              <img
-                style={{ borderRadius: 3 }}
-                width={90}
-                height={100}
-                key={item}
-                src={item}
-                alt=""
-              />
+
+
+
+
+
+<ToggleButtonGroup
+      value={selectedImg}
+      exclusive
+      aria-label="text alignment"
+      sx={{ ".Mui-selected": {
+                  border: "1px solid royalblue !important",
+                  borderRadius: "5px !important",
+                  opacity:"1",
+                  backgroundColor: "initial",
+                }}}
+    >
+
+             {clickProduct.productImg.map((item,index) => {
+
+            return (  
+
+
+              <ToggleButton sx={{
+                                width:"110px",
+                                height:"110px",
+                                mx: 1,
+                                p: "0",
+                                opacity: "0.5",
+                          }} key={item.id} value={index} aria-label="left aligned">
+                          <img
+                            onClick={()=>{
+                              setSelectedImg(index)
+                            }}
+                              style={{ borderRadius: 3 }}
+                              width={"100%"}
+                              height={"100%"}
+                             
+                              src={item.url}
+                              alt=""
+                            />
+      </ToggleButton>
+              
             );
           })}
+          </ToggleButtonGroup>
         </Stack>
 
         <Button sx={{ mb:{xs:1,sm:0}, justifyContent:{xs:"center",sm:"left"}, textTransform: "capitalize" }} variant="contained">
